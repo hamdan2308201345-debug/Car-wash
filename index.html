@@ -1,81 +1,257 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hamdan Auto Spa — Luxury Car Wash & Detailing in Dubai</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #08080a; --surface: #111115; --surface-2: #17171d;
-      --gold: #d4af37; --gold-soft: rgba(212,175,55,0.16); --gold-border: rgba(212,175,55,0.35);
-      --text: #f5f5f7; --muted: #a6a6b0; --border: rgba(255,255,255,0.1); --radius: 16px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-    .container { width: min(1160px, 92%); margin: 0 auto; }
-    section[id] { scroll-margin-top: 84px; }
-    section, footer { background: var(--bg); }
-    section { padding: 68px 0; border-bottom: 1px solid var(--border); }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamdan Auto Spa — Luxury Car Wash &amp; Detailing in Dubai</title>
+<meta name="description" content="Luxury car wash, detailing, ceramic coating and PPF in Dubai. Studio and mobile service.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#070707;--panel:#111;--panel2:#171512;--gold:#d4af37;--gold2:#f1d27a;--text:#f5f1e6;--muted:#b8b0a0;--line:#2b261b}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6;opacity:1}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1180px,92%);margin:auto}
+header{position:sticky;top:0;z-index:50;background:rgba(7,7,7,.96);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:20px}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px}.logo span{color:var(--gold)}
+.logo small{display:block;font-size:10px;letter-spacing:4px;color:var(--muted)}
+.links{display:flex;gap:26px;font-size:14px}.links a:hover{color:var(--gold2)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold),#9a7a1e);color:#111;font-weight:800;padding:13px 24px;border-radius:999px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.menuBtn{display:none;background:none;border:1px solid var(--gold);color:var(--gold2);padding:9px 14px;border-radius:8px;font-size:20px}
+.hero{padding:90px 0 70px;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.45)),url('https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=1800&q=80') center/cover}
+.eyebrow{color:var(--gold2);letter-spacing:4px;text-transform:uppercase;font-size:12px;font-weight:800}
+h1{font-size:clamp(42px,7vw,78px);line-height:1.02;margin:16px 0;max-width:760px}
+h1 span{color:var(--gold)}
+.lead{color:#ddd6c6;font-size:19px;max-width:650px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.badges span{border:1px solid #554a2d;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:999px;font-size:13px}
+section{padding:76px 0;opacity:1;visibility:visible}
+.alt{background:#0d0c0a}
+h2{font-size:clamp(30px,4.5vw,48px);line-height:1.15;margin:10px 0 14px}
+.sub{color:var(--muted);max-width:720px;margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card h3{margin-bottom:9px;color:#fff}.card p{color:var(--muted)}
+.icon{font-size:32px;margin-bottom:14px}
+.quote{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:stretch}
+label{display:block;font-weight:700;margin:16px 0 7px}
+select{width:100%;padding:14px;border-radius:10px;background:#1c1a16;color:#fff;border:1px solid #443b28;font-size:16px}
+.checks{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}.checks label{margin:0;font-weight:400}
+.total{background:linear-gradient(145deg,#211a0d,#111);border:1px solid var(--gold);border-radius:18px;padding:30px;text-align:center}
+.total strong{display:block;font-size:52px;color:var(--gold2);margin:14px 0}
+.price{font-size:38px;color:var(--gold2);font-weight:900;margin:12px 0}
+.card ul{list-style:none;color:var(--muted);margin:16px 0 22px}.card li{padding:6px 0}.card li:before{content:"✓ ";color:var(--gold)}
+.featured{border-color:var(--gold);background:var(--panel2)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+figure{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer}
+figure img{height:230px;width:100%;object-fit:cover}
+figcaption{padding:14px 16px;font-weight:700}
+.stars{color:var(--gold);letter-spacing:3px;margin-bottom:12px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.contact p{color:var(--muted);margin:10px 0}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-align:center}
+.waFloat{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#fff;font-weight:900;padding:14px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.lightbox{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px}
+.lightbox.open{display:flex}
+.lightbox img{max-height:82vh;max-width:94vw;border-radius:14px}
+.lbClose{position:absolute;top:18px;right:22px;background:var(--gold);border:0;width:46px;height:46px;border-radius:50%;font-size:26px;cursor:pointer}
+.lbCap{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-weight:800}
+@media(max-width:850px){
+.links{display:none;position:absolute;top:74px;left:4%;right:4%;background:#111;border:1px solid var(--line);border-radius:14px;padding:18px;flex-direction:column}
+.links.open{display:flex}.menuBtn{display:block}.nav .btn{display:none}
+.grid,.gallery,.quote,.contact{grid-template-columns:1fr}.hero{padding:64px 0}section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="logo" href="#top">HAMDAN <span>AUTO SPA</span><small>DUBAI LUXURY CAR CARE</small></a>
+<button class="menuBtn" id="menuBtn" aria-label="Open menu">☰</button>
+<nav class="links" id="navLinks">
+<a href="#services">Services</a><a href="#packages">Packages</a><a href="#why">Why Us</a>
+<a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+</nav>
+<a class="btn" href="https://wa.me/971500000000?text=Hi%2C%20I%20want%20a%20car%20wash%20quote" target="_blank" rel="noopener">WhatsApp Us</a>
+</div>
+</header>
 
-    header { position: sticky; top: 0; z-index: 100; backdrop-filter: blur(14px); background: rgba(8,8,10,0.88); border-bottom: 1px solid var(--border); }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
-    .brand { display: flex; align-items: center; gap: 10px; font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 0.08em; }
-    .crest { width: 36px; height: 40px; display: grid; place-items: center; border: 1.5px solid var(--gold); border-radius: 6px 6px 16px 16px; color: var(--gold); }
-    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.9rem; color: var(--muted); }
-    .nav-links a:hover { color: var(--gold); }
-    .menu-toggle { display: none; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+<main id="top">
+<div class="hero">
+<div class="wrap">
+<p class="eyebrow">Dubai Luxury Car Care &amp; Detailing</p>
+<h1>Mirror Gloss. <span>Zero Compromises.</span></h1>
+<p class="lead">Precision exterior washes, deep interior restoration, paint correction, ceramic coating and PPF for Dubai’s finest vehicles — in-studio or by mobile dispatch.</p>
+<div class="actions">
+<a class="btn" href="#packages">View Packages &amp; Prices</a>
+<a class="btn ghost" href="https://wa.me/971500000000?text=Hi%2C%20I%20want%20to%20ask%20a%20specialist" target="_blank" rel="noopener">Ask a Specialist</a>
+</div>
+<div class="badges"><span>pH-Neutral Foam</span><span>Dust-Free Studio</span><span>Insured Drivers</span><span>Studio &amp; Mobile</span></div>
+</div>
+</div>
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; border: 1px solid transparent; cursor: pointer; transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-gold { background: linear-gradient(135deg, #e5c352, #b88e1d); color: #09090b; }
-    .btn-outline { border-color: var(--gold-border); background: rgba(212,175,55,0.08); color: var(--text); }
+<section id="quote">
+<div class="wrap">
+<p class="eyebrow">Instant Quote</p><h2>WhatsApp Quote Calculator</h2>
+<p class="sub">Select your vehicle and service for an estimated price, then send it to us on WhatsApp.</p>
+<div class="quote">
+<div class="card">
+<label for="vehicle">Vehicle Type</label>
+<select id="vehicle"><option value="0">Sedan / Coupe</option><option value="40">SUV / Crossover</option><option value="80">Large SUV / Pickup</option><option value="120">Supercar / Luxury</option></select>
+<label for="service">Primary Service</label>
+<select id="service"><option value="120">Premium Exterior Wash — AED 120</option><option value="250">Interior Deep Clean — AED 250</option><option value="450">Full Detailing — AED 450</option><option value="900">Paint Correction — AED 900</option><option value="1500">Ceramic Coating — AED 1,500</option></select>
+<div class="checks">
+<label><input type="checkbox" id="ozone" value="120"> Ozone Treatment (+AED 120)</label>
+<label><input type="checkbox" id="wheels" value="150"> Wheel &amp; Brake Detail (+AED 150)</label>
+</div>
+</div>
+<div class="total">
+<p>Estimated Total</p><strong id="total">AED 120</strong>
+<p class="sub" style="margin:auto">Final price confirmed after vehicle inspection.</p><br>
+<a class="btn" id="waQuote" href="https://wa.me/971500000000" target="_blank" rel="noopener">Send Quote on WhatsApp</a>
+</div>
+</div>
+</div>
+</section>
 
-    .hero { position: relative; padding: 68px 0; overflow: hidden; }
-    .hero-bg { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,8,10,0.94), rgba(8,8,10,0.68)), url("https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1600&q=80") center/cover; }
-    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 28px; align-items: center; }
-    h1, h2, h3 { font-family: 'Cinzel', serif; }
-    h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.15; margin: 12px 0; }
-    h1 span, .gold { color: var(--gold); }
-    .eyebrow { display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--gold-border); background: var(--gold-soft); color: var(--gold); font-size: 0.78rem; font-weight: 600; }
-    .hero p, .section-head p, .card p { color: var(--muted); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+<section class="alt" id="services">
+<div class="wrap">
+<p class="eyebrow">Signature Services</p><h2>Care For Every Surface</h2>
+<p class="sub">Every treatment uses calibrated tools, safe chemistry and multi-stage inspection.</p>
+<div class="grid">
+<article class="card"><div class="icon">✨</div><h3>Premium Exterior Wash</h3><p>Snow foam, two-bucket hand wash, wheels, glass and a gloss finish.</p></article>
+<article class="card"><div class="icon">🪑</div><h3>Interior Restoration</h3><p>Steam cleaning, leather care, carpet extraction and odour removal.</p></article>
+<article class="card"><div class="icon">💎</div><h3>Ceramic Coating</h3><p>Long-lasting hydrophobic protection with deep, wet-look shine.</p></article>
+<article class="card"><div class="icon">🛡️</div><h3>Paint Protection Film</h3><p>Invisible PPF guarding paint against chips, scratches and road debris.</p></article>
+<article class="card"><div class="icon">🔆</div><h3>Paint Correction</h3><p>Machine polishing that removes swirls, haze and light scratches.</p></article>
+<article class="card"><div class="icon">🚐</div><h3>Mobile Detailing</h3><p>Professional car care at your home, office or hotel anywhere in Dubai.</p></article>
+</div>
+</div>
+</section>
 
-    .quote-card { background: rgba(17,17,21,0.96); border: 1px solid var(--gold-border); border-radius: var(--radius); padding: 22px; }
-    .field { margin: 12px 0; }
-    .field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; }
-    .field select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); }
-    .addons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
-    .addon-chip { display: flex; align-items: center; gap: 6px; padding: 8px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 0.8rem; cursor: pointer; }
-    .quote-result { display: flex; justify-content: space-between; align-items: baseline; padding: 12px; border-radius: 10px; background: var(--gold-soft); border: 1px solid var(--gold-border); margin-bottom: 12px; }
-    .quote-result strong { font-size: 1.35rem; color: var(--gold); }
+<section id="packages">
+<div class="wrap">
+<p class="eyebrow">Packages</p><h2>Packages &amp; Sample AED Prices</h2>
+<p class="sub">Clear packages for daily drivers, collectors and dealership fleets across Dubai.</p>
+<div class="grid">
+<article class="card"><h3>Essential Wash</h3><div class="price">AED 120</div><ul><li>Exterior hand wash</li><li>Wheels &amp; tyres</li><li>Glass inside and out</li><li>Interior vacuum</li></ul><a class="btn ghost" href="https://wa.me/971500000000?text=Hi%2C%20I%20want%20the%20Essential%20Wash" target="_blank" rel="noopener">Book Essential</a></article>
+<article class="card featured"><h3>Signature Detail</h3><div class="price">AED 450</div><ul><li>Everything in Essential</li><li>Interior deep clean</li><li>Leather conditioning</li><li>Clay bar &amp; wax</li></ul><a class="btn" href="https://wa.me/971500000000?text=Hi%2C%20I%20want%20the%20Signature%20Detail" target="_blank" rel="noopener">Book Signature</a></article>
+<article class="card"><h3>Ceramic Elite</h3><div class="price">AED 1,500</div><ul><li>Paint correction</li><li>Ceramic coating</li><li>Wheel coating</li><li>Interior protection</li></ul><a class="btn ghost" href="https://wa.me/971500000000?text=Hi%2C%20I%20want%20Ceramic%20Elite" target="_blank" rel="noopener">Book Ceramic</a></article>
+</div>
+</div>
+</section>
 
-    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 26px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform 0.22s ease, border-color 0.22s ease; }
-    .card:hover { transform: translateY(-4px); border-color: var(--gold-border); }
-    .tabs, .gallery-filters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tab-btn { padding: 9px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-weight: 600; cursor: pointer; }
-    .tab-btn.active { background: var(--gold); color: #09090b; border-color: var(--gold); }
-    .price { font-size: 1.5rem; font-weight: 700; color: var(--gold); margin: 8px 0; }
-    .features { list-style: none; display: grid; gap: 5px; font-size: 0.88rem; }
-    .features li::before { content: "✓ "; color: var(--gold); }
+<section class="alt" id="why">
+<div class="wrap">
+<p class="eyebrow">Why Us</p><h2>Why Dubai Chooses Hamdan Auto Spa</h2>
+<p class="sub">Built for collectors, daily commuters and dealership fleets.</p>
+<div class="grid">
+<article class="card"><h3>1. Paint-Safe Chemistry</h3><p>Deionized rinses, thick snow foam and soft microfiber prevent micro-marring and water spots.</p></article>
+<article class="card"><h3>2. Transparent Before &amp; After</h3><p>Inspection lighting reveals swirl marks, stains and clarity gains before and after every session.</p></article>
+<article class="card"><h3>3. Studio &amp; Mobile Ready</h3><p>Book studio bays for coatings and PPF, or schedule exterior and interior care on location.</p></article>
+</div>
+</div>
+</section>
 
-    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .gallery-item { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 4/3; cursor: pointer; background: var(--surface); }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
-    .gallery-item:hover img { transform: scale(1.05); }
-    .gallery-cap { position: absolute; inset: auto 0 0 0; padding: 10px; background: linear-gradient(transparent, rgba(0,0,0,0.88)); font-size: 0.84rem; }
+<section id="gallery">
+<div class="wrap">
+<p class="eyebrow">Gallery</p><h2>Gallery &amp; Before / After</h2>
+<p class="sub">Tap any photo to view it larger.</p>
+<div class="gallery">
+<figure data-cap="Luxury sports car exterior shine"><img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=1000&q=80" alt="Luxury sports car exterior"><figcaption>Luxury Sports Car Exterior</figcaption></figure>
+<figure data-cap="Premium SUV detailing finish"><img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1000&q=80" alt="Premium SUV on road"><figcaption>Premium SUV Finish</figcaption></figure>
+<figure data-cap="Classic car polished paintwork"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80" alt="Sports car polished paintwork"><figcaption>Polished Paintwork</figcaption></figure>
+<figure data-cap="Interior leather and dashboard care"><img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1000&q=80" alt="Car interior dashboard"><figcaption>Interior Leather Care</figcaption></figure>
+<figure data-cap="Night gloss ceramic coating look"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=80" alt="Red sports car glossy finish"><figcaption>Ceramic Gloss Finish</figcaption></figure>
+<figure data-cap="Showroom-ready coupe detailing"><img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=1000&q=80" alt="Luxury coupe exterior"><figcaption>Showroom-Ready Coupe</figcaption></figure>
+</div>
+</div>
+</section>
 
-    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 300; }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-height: 84vh; border-radius: 12px; border: 1px solid var(--gold-border); }
-    .lightbox-close { position: absolute; top: 18px; right: 20px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--gold-border); background: var(--surface); color: var(--text); font-size: 1.4rem; cursor: pointer; }
+<section class="alt" id="reviews">
+<div class="wrap">
+<p class="eyebrow">Reviews</p><h2>Client Reviews</h2>
+<p class="sub">What Dubai drivers say after their detail.</p>
+<div class="grid">
+<article class="card"><div class="stars">★★★★★</div><p>“Booked ceramic coating and interior steam before a road trip. Water beads off like glass.”</p><h3 style="margin-top:16px">Tariq M. — Porsche 911</h3></article>
+<article class="card"><div class="stars">★★★★★</div><p>“Fast WhatsApp quote, punctual pickup, and zero residue on the leather stitching.”</p><h3 style="margin-top:16px">Nadia K. — Range Rover</h3></article>
+<article class="card"><div class="stars">★★★★★</div><p>“Best paint correction finish we have seen in Al Quoz. Worth every dirham.”</p><h3 style="margin-top:16px">Omar A. — Mercedes-AMG</h3></article>
+</div>
+</div>
+</section>
 
-    .contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
-    .info-list { display: grid; gap: 10px; }
+<section id="contact">
+<div class="wrap">
+<p class="eyebrow">Visit &amp; Contact</p><h2>Book Your Detail Today</h2>
+<div class="contact">
+<div class="card">
+<h3>Hamdan Auto Spa</h3>
+<p>📍 Al Quoz Industrial Area, Dubai, UAE</p>
+<p>🕘 Open daily: 9:00 AM – 10:00 PM</p>
+<p>📱 WhatsApp: +971 50 000 0000</p>
+<p>✉️ hello@hamdanautospa.example</p>
+</div>
+<div class="card">
+<h3>Ask a Specialist</h3>
+<p>Not sure which package your car needs? Message us a photo of your vehicle and we will recommend the right treatment.</p><br>
+<a class="btn" href="https://wa.me/971500000000?text=Hi%2C%20I%20want%20to%20ask%20a%20specialist%20about%20my%20car" target="_blank" rel="noopener">Chat on WhatsApp</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<p><strong style="color:#fff">HAMDAN AUTO SPA</strong> — Luxury Car Wash &amp; Detailing, Dubai</p>
+<p>© 2026 Hamdan Auto Spa. Sample website by Hamdan Studio.</p>
+</div>
+</footer>
+
+<a class="waFloat" href="https://wa.me/971500000000?text=Hi%2C%20I%20want%20a%20car%20wash%20quote" target="_blank" rel="noopener">WhatsApp</a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer">
+<button class="lbClose" id="lbClose" aria-label="Close">×</button>
+<img id="lbImg" src="" alt="Gallery photo enlarged">
+<div class="lbCap" id="lbCap"></div>
+</div>
+
+<script>
+var menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',function(){navLinks.classList.toggle('open');});
+navLinks.addEventListener('click',function(){navLinks.classList.remove('open');});
+
+function calc(){
+  var v=+document.getElementById('vehicle').value;
+  var s=document.getElementById('service');
+  var total=v+(+s.value);
+  if(document.getElementById('ozone').checked)total+=120;
+  if(document.getElementById('wheels').checked)total+=150;
+  document.getElementById('total').textContent='AED '+total.toLocaleString('en-US');
+  var vehicle=document.getElementById('vehicle').options[document.getElementById('vehicle').selectedIndex].text;
+  var service=s.options[s.selectedIndex].text;
+  var msg='Hi, I want a quote. Vehicle: '+vehicle+'. Service: '+service+'. Estimated total: AED '+total+'.';
+  document.getElementById('waQuote').href='https://wa.me/971500000000?text='+encodeURIComponent(msg);
+}
+['vehicle','service','ozone','wheels'].forEach(function(id){document.getElementById(id).addEventListener('change',calc);});
+calc();
+
+var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+document.querySelectorAll('.gallery figure').forEach(function(fig){
+  fig.addEventListener('click',function(){
+    lbImg.src=fig.querySelector('img').src;
+    lbCap.textContent=fig.getAttribute('data-cap');
+    lb.classList.add('open');
+  });
+});
+function closeLb(){lb.classList.remove('open');lbImg.src='';}
+document.getElementById('lbClose').addEventListener('click',closeLb);
+lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();});
+</script>
+</body>
+</html>
