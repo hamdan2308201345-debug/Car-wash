@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hamdan Auto Spa — Luxury Car Wash & Detailing in Dubai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08080a;
+      --surface: #111115;
+      --surface-2: #17171d;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --gold-border: rgba(212, 175, 55, 0.35);
+      --text: #f5f5f7;
+      --muted: #a6a6b0;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes goldSweep {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 10px 26px rgba(37, 211, 102, 0.32), 0 0 0 0 rgba(37, 211, 102, 0.45); }
+      50% { box-shadow: 0 10px 30px rgba(37, 211, 102, 0.45), 0 0 0 10px rgba(37, 211, 102, 0); }
+    }
+    @keyframes pricePop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.1); color: #f6df85; }
+      100% { transform: scale(1); }
+    }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hero-anim { opacity: 0; animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .hero-anim.d1 { animation-delay: 0.08s; }
+    .hero-anim.d2 { animation-delay: 0.18s; }
+    .hero-anim.d3 { animation-delay: 0.28s; }
+    .hero-anim.d4 { animation-delay: 0.38s; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    .gold-shine {
+      background: linear-gradient(110deg, #c9a227 0%, #f5df89 35%, #d4af37 55%, #b88e1d 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldSweep 5.5s linear infinite;
+    }
+
+    .swap-in { animation: panelIn 0.35s ease forwards; }
+    .price-pop { animation: pricePop 0.32s ease; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 8, 10, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 1.05rem;
+    }
+    .crest {
+      width: 38px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid var(--gold);
+      border-radius: 6px 6px 18px 18px;
+      background: linear-gradient(160deg, rgba(212,175,55,0.22), rgba(212,175,55,0.04));
+      color: var(--gold);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e5c352, #b88e1d);
+      color: #09090b;
+    }
+    .btn-gold:hover { box-shadow: 0 10px 24px rgba(212, 175, 55, 0.28); }
+
+    .btn-outline {
+      border-color: var(--gold-border);
+      background: rgba(212, 175, 55, 0.06);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--gold); background: var(--gold-soft); }
+
+    .menu-toggle {
+      display: none;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 72px 0 64px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(8,8,10,0.94) 0%, rgba(8,8,10,0.72) 55%, rgba(8,8,10,0.45) 100%),
+        url("https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      z-index: 0;
+      animation: fadeUp 1s ease forwards;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.1rem, 4.4vw, 3.45rem);
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: #d6d6de;
+      font-size: 1.03rem;
+      max-width: 56ch;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .trust-strip strong { color: var(--gold); }
+
+    /* Quote Card */
+    .quote-card {
+      background: rgba(17, 17, 21, 0.94);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .quote-card h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+    .quote-card .sub {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 18px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .addons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .addon-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .quote-result {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      margin-bottom: 14px;
+    }
+    .quote-result span { font-size: 0.84rem; color: var(--muted); }
+    .quote-result strong { font-size: 1.45rem; color: var(--gold); display: inline-block; }
+
+    /* Sections */
+    section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .section-head h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+    }
+    .section-head p { color: var(--muted); max-width: 52ch; font-size: 0.95rem; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-border);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    }
+    .card h3 { font-size: 1.1rem; color: var(--text); }
+    .card p { color: var(--muted); font-size: 0.9rem; }
+
+    /* Tabs */
+    .tabs, .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { border-color: var(--gold-border); color: var(--text); }
+    .tab-btn.active {
+      background: var(--gold);
+      color: #09090b;
+      border-color: var(--gold);
+    }
+
+    .price { font-size: 1.65rem; font-weight: 700; color: var(--gold); }
+    .price small { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+    .features { list-style: none; display: grid; gap: 6px; font-size: 0.88rem; color: #d5d5de; }
+    .features li::before { content: "✓ "; color: var(--gold); font-weight: 700; }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      background: var(--surface);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-cap {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 12px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.88));
+      font-size: 0.84rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
+    .lightbox img {
+      max-height: 84vh;
+      border-radius: 12px;
+      border: 1px solid var(--gold-border);
+      transform: scale(0.95);
+      transition: transform 0.28s ease;
+    }
+    .lightbox.open img { transform: scale(1); }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-border);
+      background: rgba(17,17,21,0.9);
+      color: var(--text);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    /* Contact & Footer */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+    .info-list { display: grid; gap: 12px; }
+    .info-box {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .info-box strong { display: block; color: var(--gold); font-size: 0.84rem; margin-bottom: 4px; }
+    footer { padding: 36px 0; color: var(--muted); font-size: 0.88rem; }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .floating-wa {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 150;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: #25d366;
+      color: #07130b;
+      font-weight: 700;
+      font-size: 0.9rem;
+      animation: waPulse 2.8s ease-in-out infinite;
+    }
+
+    /* AI Specialist Slide-Out Drawer */
+    .ai-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+      z-index: 240;
+    }
+    .ai-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .ai-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(420px, 100vw);
+      background: #0d0d11;
+      border-left: 1px solid var(--gold-border);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 250;
+      box-shadow: -20px 0 60px rgba(0,0,0,0.6);
+    }
+    .ai-drawer.open { transform: translateX(0); }
+
+    .ai-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ai-header h3 { font-family: 'Cinzel', serif; font-size: 1.05rem; color: var(--gold); }
+    .ai-header small { display: block; color: var(--muted); font-size: 0.78rem; }
+    .ai-slide-btn {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg {
+      max-width: 86%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      line-height: 1.48;
+      white-space: pre-line;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--gold);
+      color: #09090b;
+      font-weight: 500;
+    }
+
+    .ai-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 16px 12px;
+    }
+    .chip {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: rgba(212,175,55,0.08);
+      color: var(--text);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .chip:hover { background: var(--gold-soft); }
+
+    .ai-input-bar {
+      padding: 12px 16px 16px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+    }
+    .ai-form {
+      display: flex;
+      gap: 8px;
+    }
+    .ai-form input {
+      flex: 1;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .grid-3, .gallery-grid, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: #0d0d11;
+        padding: 18px 4%;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: inline-flex; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal, .hero-anim { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="crest">H</span>
+        <span data-brand-name>HAMDAN AUTO SPA</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+        <button type="button" class="btn btn-outline open-ai-btn">AI Specialist</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow hero-anim d1">Dubai Luxury Car Care & Detailing</span>
+          <h1 class="hero-anim d2">Mirror Gloss. <span class="gold-shine">Zero Compromises.</span></h1>
+          <p class="hero-anim d3">
+            Precision exterior washes, deep interior restoration, paint correction, ceramic coating, and PPF for
+            Dubai’s finest vehicles—available in-studio or via mobile dispatch.
+          </p>
+          <div class="hero-actions hero-anim d4">
+            <a href="#packages" class="btn btn-gold">View Packages &amp; Prices</a>
+            <button type="button" class="btn btn-outline open-ai-btn">Ask AI Specialist</button>
+          </div>
+          <div class="trust-strip hero-anim d4">
+            <span><strong>pH-Neutral</strong> Foam</span>
+            <span><strong>Dust-Free</strong> Studio</span>
+            <span><strong>Insured</strong> Drivers</span>
+            <span><strong>Sample AED</strong> Pricing</span>
+          </div>
+        </div>
+
+        <div class="quote-card hero-anim d3" id="quote">
+          <h2>Instant WhatsApp Quote</h2>
+          <p class="sub">Select vehicle &amp; service for an estimated AED price.</p>
+
+          <div class="field">
+            <label for="vehicleSelect">Vehicle Type</label>
+            <select id="vehicleSelect">
+              <option value="sedan">Sedan</option>
+              <option value="suv">SUV / 4x4</option>
+              <option value="sports">Sports / Luxury</option>
+              <option value="pickup">Pickup / Van</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="serviceSelect">Primary Service</label>
+            <select id="serviceSelect"></select>
+          </div>
+
+          <div class="addons">
+            <label class="addon-chip"><input type="checkbox" class="addon" value="120" data-name="Ozone Odor Reset" /> Ozone (+AED 120)</label>
+            <label class="addon-chip"><input type="checkbox" class="addon" value="150" data-name="Wheel-Off Sealant" /> Wheels (+AED 150)</label>
+          </div>
+
+          <div class="quote-result">
+            <span>Estimated Total (Sample)</span>
+            <strong id="quotePrice">AED 120</strong>
+          </div>
+
+          <button type="button" class="btn btn-gold" id="sendQuoteBtn" style="width: 100%;">
+            Send on WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Signature <span class="gold-shine">Services</span></h2>
+            <p>Every treatment uses calibrated tools, safe chemistry, and multi-stage inspection.</p>
+          </div>
+          <button type="button" class="btn btn-outline open-ai-btn">Ask a Specialist</button>
+        </div>
+        <div class="grid-3" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <section id="packages" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Packages &amp; <span class="gold-shine">Sample AED Prices</span></h2>
+            <p>Editable sample rates inside <code>SITE_CONFIG</code> for instant client customization.</p>
+          </div>
+          <div class="tabs" id="vehicleTabs">
+            <button class="tab-btn active" data-vehicle="sedan">Sedan</button>
+            <button class="tab-btn" data-vehicle="suv">SUV / 4x4</button>
+            <button class="tab-btn" data-vehicle="sports">Sports / Luxury</button>
+            <button class="tab-btn" data-vehicle="pickup">Pickup / Van</button>
+          </div>
+        </div>
+        <div class="grid-3" id="packagesGrid"></div>
+      </div>
+    </section>
+
+    <section id="why-us" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Why <span class="gold-shine">Hamdan Auto Spa</span></h2>
+            <p>Built for collectors, daily commuters, and dealership fleets across Dubai.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Paint-Safe Chemistry</h3>
+            <p>Deionized water rinses, thick snow foam, and soft microfiber towels prevent micro-marring and water spots.</p>
+          </div>
+          <div class="card">
+            <h3>2. Transparent Before &amp; After</h3>
+            <p>Inspection lighting reveals swirl marks, stains, and clarity gains before and after every session.</p>
+          </div>
+          <div class="card">
+            <h3>3. Studio &amp; Mobile Ready</h3>
+            <p>Book bay appointments for coatings and PPF, or schedule convenient exterior/interior care on location.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Gallery &amp; <span class="gold-shine">Before / After</span></h2>
+            <p>Strictly matched exterior, interior, and workshop photography. Click any photo to inspect.</p>
+          </div>
+          <div class="gallery-filters" id="galleryFilters">
+            <button class="tab-btn active" data-filter="all">All</button>
+            <button class="tab-btn" data-filter="exterior">Exterior</button>
+            <button class="tab-btn" data-filter="interior">Interior</button>
+            <button class="tab-btn" data-filter="workshop">Workshop</button>
+          </div>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section id="reviews" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Client <span class="gold-shine">Reviews</span></h2>
+            <p>Sample feedback ready to replace with verified Google or Instagram reviews.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <p>“Booked ceramic coating and interior steam before a road trip. Water beads off like glass.”</p>
+            <h3>Tariq M. — Porsche 911</h3>
+          </div>
+          <div class="card">
+            <p>“Fast WhatsApp quote, punctual pickup, and zero residue on the leather stitching.”</p>
+            <h3>Nadia K. — Range Rover</h3>
+          </div>
+          <div class="card">
+            <p>“Best paint correction finish we’ve seen in Al Quoz. Worth every dirham.”</p>
+            <h3>Omar A. — Mercedes-AMG</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Visit &amp; <span class="gold-shine">Contact</span></h2>
+            <p>Replace these placeholder Dubai details inside <code>SITE_CONFIG</code> before client handover.</p>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div class="info-list">
+            <div class="info-box"><strong>Phone / WhatsApp</strong><span id="contactPhone"></span></div>
+            <div class="info-box"><strong>Studio Address</strong><span id="contactAddress"></span></div>
+            <div class="info-box"><strong>Opening Hours</strong><span id="contactHours"></span></div>
+            <div class="info-box">
+              <strong>Email &amp; Social</strong>
+              <span id="contactEmail"></span> · <a id="contactInsta" href="#" target="_blank" rel="noopener" style="color: var(--gold);">Instagram</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <h3>Directions &amp; Instant Booking</h3>
+              <p style="margin-top: 8px;">Need bay availability, PPF film specs, or fleet pricing? Open Google Maps or message our desk directly.</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a id="mapsBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline">Open in Google Maps</a>
