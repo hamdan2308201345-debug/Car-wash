@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hamdan Auto Spa — Luxury Car Wash &amp; Detailing in Dubai</title>
-<meta name="description" content="Luxury car wash, detailing, ceramic coating and PPF in Dubai. Studio and mobile service.">
+<meta name="description" content="Car wash and detailing in Al Quoz, Dubai — premium wash from AED 99, full detailing from AED 499, ceramic coating from AED 1,499. Book on WhatsApp, studio or mobile. Sample website by Hamdan Studio.">
+<meta property="og:title" content="Car Wash & Detailing in Al Quoz, Dubai — Hamdan Auto Spa (Sample)">
+<meta property="og:description" content="Premium wash from AED 99 · Full detailing from AED 499 · Ceramic from AED 1,499. WhatsApp booking in 60 seconds.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoWash","name":"Hamdan Auto Spa (Sample Website)","areaServed":"Dubai","address":{"@type":"PostalAddress","addressLocality":"Al Quoz, Dubai","addressCountry":"AE"},"telephone":"+971522582376","openingHours":"Mo-Su 09:00-22:00","priceRange":"AED 99-3999"}</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#070707;--panel:#111;--panel2:#171512;--gold:#d4af37;--gold2:#f1d27a;--text:#f5f1e6;--muted:#b8b0a0;--line:#2b261b}
@@ -65,9 +69,15 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-a
 .links.open{display:flex}.menuBtn{display:block}.nav .btn{display:none}
 .grid,.gallery,.quote,.contact{grid-template-columns:1fr}.hero{padding:64px 0}section{padding:56px 0}
 }
+.sampleBar{background:#d4af37;color:#111;text-align:center;font-weight:800;font-size:13px;padding:8px 12px}
+.trustBar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.trustBar span{color:#f1d27a;font-weight:700;font-size:14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}summary{font-weight:800;cursor:pointer;color:#fff}details p{color:var(--muted);margin-top:10px}
+.mobileBar{display:none}
+@media(max-width:850px){.mobileBar{display:grid;grid-template-columns:1fr 1.4fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:70;background:#0d0c0a;border-top:1px solid var(--gold)}.mobileBar a{text-align:center;padding:15px 6px;font-weight:900}.mobileBar a:nth-child(2){background:#25d366;color:#fff}.waFloat{display:none}body{padding-bottom:54px}}
 </style>
 </head>
 <body>
+<div class="sampleBar">SAMPLE WEBSITE by Hamdan Studio — your business name, photos, prices and number replace these</div>
 <header>
 <div class="wrap nav">
 <a class="logo" href="#top">HAMDAN <span>AUTO SPA</span><small>DUBAI LUXURY CAR CARE</small></a>
@@ -84,13 +94,13 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-a
 <div class="hero">
 <div class="wrap">
 <p class="eyebrow">Dubai Luxury Car Care &amp; Detailing</p>
-<h1>Mirror Gloss. <span>Zero Compromises.</span></h1>
-<p class="lead">Precision exterior washes, deep interior restoration, paint correction, ceramic coating and PPF for Dubai’s finest vehicles — in-studio or by mobile dispatch.</p>
+<h1>Car Wash &amp; Detailing in <span>Al Quoz, Dubai</span></h1>
+<p class="lead">Premium wash from <strong>AED 99</strong>, full detailing from <strong>AED 499</strong>, ceramic coating from <strong>AED 1,499</strong>. Book on WhatsApp in 60 seconds — in-studio or mobile at your home or office.</p>
 <div class="actions">
 <a class="btn" href="#packages">View Packages &amp; Prices</a>
 <a class="btn ghost" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20to%20ask%20a%20specialist" target="_blank" rel="noopener">Ask a Specialist</a>
 </div>
-<div class="badges"><span>pH-Neutral Foam</span><span>Dust-Free Studio</span><span>Insured Drivers</span><span>Studio &amp; Mobile</span></div>
+<div class="badges"><span>Same-Day Slots</span><span>Studio &amp; Mobile</span><span>Price Confirmed Before Work</span><span>Open Daily 9 AM–10 PM</span></div><div class="trustBar"><span>★ Your Google rating here</span><span>✓ Before/after photos on WhatsApp</span><span>✓ Pay after inspection</span></div>
 </div>
 </div>
 
@@ -103,14 +113,14 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-a
 <label for="vehicle">Vehicle Type</label>
 <select id="vehicle"><option value="0">Sedan / Coupe</option><option value="40">SUV / Crossover</option><option value="80">Large SUV / Pickup</option><option value="120">Supercar / Luxury</option></select>
 <label for="service">Primary Service</label>
-<select id="service"><option value="120">Premium Exterior Wash — AED 120</option><option value="250">Interior Deep Clean — AED 250</option><option value="450">Full Detailing — AED 450</option><option value="900">Paint Correction — AED 900</option><option value="1500">Ceramic Coating — AED 1,500</option></select>
+<select id="service"><option value="99">Premium Exterior Wash — from AED 99</option><option value="299">Interior Deep Clean — from AED 299</option><option value="499">Full Detailing — from AED 499</option><option value="799">Paint Correction — from AED 799</option><option value="1499">Ceramic Coating — from AED 1,499</option></select>
 <div class="checks">
 <label><input type="checkbox" id="ozone" value="120"> Ozone Treatment (+AED 120)</label>
 <label><input type="checkbox" id="wheels" value="150"> Wheel &amp; Brake Detail (+AED 150)</label>
 </div>
 </div>
 <div class="total">
-<p>Estimated Total</p><strong id="total">AED 120</strong>
+<p>Estimated Total</p><strong id="total">AED 99</strong>
 <p class="sub" style="margin:auto">Final price confirmed after vehicle inspection.</p><br>
 <a class="btn" id="waQuote" href="https://wa.me/971522582376" target="_blank" rel="noopener">Send Quote on WhatsApp</a>
 </div>
@@ -123,12 +133,12 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-a
 <p class="eyebrow">Signature Services</p><h2>Care For Every Surface</h2>
 <p class="sub">Every treatment uses calibrated tools, safe chemistry and multi-stage inspection.</p>
 <div class="grid">
-<article class="card"><div class="icon">✨</div><h3>Premium Exterior Wash</h3><p>Snow foam, two-bucket hand wash, wheels, glass and a gloss finish.</p><br><a class="btn ghost" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20this%20service%3A%20Premium%20Exterior%20Wash" target="_blank" rel="noopener">Book on WhatsApp</a></article>
-<article class="card"><div class="icon">🪑</div><h3>Interior Restoration</h3><p>Steam cleaning, leather care, carpet extraction and odour removal.</p><br><a class="btn ghost" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20this%20service%3A%20Interior%20Restoration" target="_blank" rel="noopener">Book on WhatsApp</a></article>
-<article class="card"><div class="icon">💎</div><h3>Ceramic Coating</h3><p>Long-lasting hydrophobic protection with deep, wet-look shine.</p><br><a class="btn ghost" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20this%20service%3A%20Ceramic%20Coating" target="_blank" rel="noopener">Book on WhatsApp</a></article>
-<article class="card"><div class="icon">🛡️</div><h3>Paint Protection Film</h3><p>Invisible PPF guarding paint against chips, scratches and road debris.</p><br><a class="btn ghost" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20this%20service%3A%20Paint%20Protection%20Film" target="_blank" rel="noopener">Book on WhatsApp</a></article>
-<article class="card"><div class="icon">🔆</div><h3>Paint Correction</h3><p>Machine polishing that removes swirls, haze and light scratches.</p><br><a class="btn ghost" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20this%20service%3A%20Paint%20Correction" target="_blank" rel="noopener">Book on WhatsApp</a></article>
-<article class="card"><div class="icon">🚐</div><h3>Mobile Detailing</h3><p>Professional car care at your home, office or hotel anywhere in Dubai.</p><br><a class="btn ghost" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20this%20service%3A%20Mobile%20Detailing" target="_blank" rel="noopener">Book on WhatsApp</a></article>
+<article class="card"><div class="icon">✨</div><h3>Premium Exterior Wash</h3><div class="price" style="font-size:24px">from AED 99</div><p>Snow foam, two-bucket hand wash, wheels, glass and a gloss finish.</p><br><a class="btn ghost" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20this%20service%3A%20Premium%20Exterior%20Wash" target="_blank" rel="noopener">Book on WhatsApp</a></article>
+<article class="card"><div class="icon">🪑</div><h3>Interior Restoration</h3><div class="price" style="font-size:24px">from AED 299</div><p>Steam cleaning, leather care, carpet extraction and odour removal.</p><br><a class="btn ghost" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20this%20service%3A%20Interior%20Restoration" target="_blank" rel="noopener">Book on WhatsApp</a></article>
+<article class="card"><div class="icon">💎</div><h3>Ceramic Coating</h3><div class="price" style="font-size:24px">from AED 1,499</div><p>Long-lasting hydrophobic protection with deep, wet-look shine.</p><br><a class="btn ghost" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20this%20service%3A%20Ceramic%20Coating" target="_blank" rel="noopener">Book on WhatsApp</a></article>
+<article class="card"><div class="icon">🛡️</div><h3>Paint Protection Film</h3><div class="price" style="font-size:24px">from AED 3,999</div><p>Invisible PPF guarding paint against chips, scratches and road debris.</p><br><a class="btn ghost" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20this%20service%3A%20Paint%20Protection%20Film" target="_blank" rel="noopener">Book on WhatsApp</a></article>
+<article class="card"><div class="icon">🔆</div><h3>Paint Correction</h3><div class="price" style="font-size:24px">from AED 799</div><p>Machine polishing that removes swirls, haze and light scratches.</p><br><a class="btn ghost" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20this%20service%3A%20Paint%20Correction" target="_blank" rel="noopener">Book on WhatsApp</a></article>
+<article class="card"><div class="icon">🚐</div><h3>Mobile Detailing</h3><div class="price" style="font-size:24px">from AED 149</div><p>Professional car care at your home, office or hotel anywhere in Dubai.</p><br><a class="btn ghost" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20this%20service%3A%20Mobile%20Detailing" target="_blank" rel="noopener">Book on WhatsApp</a></article>
 </div>
 </div>
 </section>
@@ -138,9 +148,9 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-a
 <p class="eyebrow">Packages</p><h2>Packages &amp; Sample AED Prices</h2>
 <p class="sub">Clear packages for daily drivers, collectors and dealership fleets across Dubai.</p>
 <div class="grid">
-<article class="card"><h3>Essential Wash</h3><div class="price">AED 120</div><ul><li>Exterior hand wash</li><li>Wheels &amp; tyres</li><li>Glass inside and out</li><li>Interior vacuum</li></ul><a class="btn ghost" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20this%20service%3A%20Essential%20Wash" target="_blank" rel="noopener">Book Essential</a></article>
-<article class="card featured"><h3>Signature Detail</h3><div class="price">AED 450</div><ul><li>Everything in Essential</li><li>Interior deep clean</li><li>Leather conditioning</li><li>Clay bar &amp; wax</li></ul><a class="btn" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20this%20service%3A%20Signature%20Detail" target="_blank" rel="noopener">Book Signature</a></article>
-<article class="card"><h3>Ceramic Elite</h3><div class="price">AED 1,500</div><ul><li>Paint correction</li><li>Ceramic coating</li><li>Wheel coating</li><li>Interior protection</li></ul><a class="btn ghost" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20this%20service%3A%20Ceramic%20Elite" target="_blank" rel="noopener">Book Ceramic</a></article>
+<article class="card"><h3>Essential Wash</h3><div class="price">from AED 99</div><ul><li>Exterior hand wash</li><li>Wheels &amp; tyres</li><li>Glass inside and out</li><li>Interior vacuum</li></ul><a class="btn ghost" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20this%20service%3A%20Essential%20Wash" target="_blank" rel="noopener">Book Essential</a></article>
+<article class="card featured"><h3>Signature Detail</h3><div class="price">from AED 499</div><ul><li>Everything in Essential</li><li>Interior deep clean</li><li>Leather conditioning</li><li>Clay bar &amp; wax</li></ul><a class="btn" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20this%20service%3A%20Signature%20Detail" target="_blank" rel="noopener">Book Signature</a></article>
+<article class="card"><h3>Ceramic Elite</h3><div class="price">from AED 1,499</div><ul><li>Paint correction</li><li>Ceramic coating</li><li>Wheel coating</li><li>Interior protection</li></ul><a class="btn ghost" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20this%20service%3A%20Ceramic%20Elite" target="_blank" rel="noopener">Book Ceramic</a></article>
 </div>
 </div>
 </section>
@@ -162,12 +172,12 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-a
 <p class="eyebrow">Gallery</p><h2>Gallery &amp; Before / After</h2>
 <p class="sub">Tap any photo to view it larger.</p>
 <div class="gallery">
-<figure data-cap="Luxury sports car exterior shine"><img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=1000&q=80" alt="Luxury sports car exterior"><figcaption>Luxury Sports Car Exterior</figcaption></figure>
-<figure data-cap="Premium SUV detailing finish"><img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1000&q=80" alt="Premium SUV on road"><figcaption>Premium SUV Finish</figcaption></figure>
-<figure data-cap="Classic car polished paintwork"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80" alt="Sports car polished paintwork"><figcaption>Polished Paintwork</figcaption></figure>
-<figure data-cap="Interior leather and dashboard care"><img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1000&q=80" alt="Car interior dashboard"><figcaption>Interior Leather Care</figcaption></figure>
-<figure data-cap="Night gloss ceramic coating look"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=80" alt="Red sports car glossy finish"><figcaption>Ceramic Gloss Finish</figcaption></figure>
-<figure data-cap="Showroom-ready coupe detailing"><img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=1000&q=80" alt="Luxury coupe exterior"><figcaption>Showroom-Ready Coupe</figcaption></figure>
+<figure data-cap="Luxury sports car exterior shine"><img loading="lazy" src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=800&q=75" alt="Luxury sports car exterior"><figcaption>Luxury Sports Car Exterior</figcaption></figure>
+<figure data-cap="Premium SUV detailing finish"><img loading="lazy" src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=75" alt="Premium SUV on road"><figcaption>Premium SUV Finish</figcaption></figure>
+<figure data-cap="Classic car polished paintwork"><img loading="lazy" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=75" alt="Sports car polished paintwork"><figcaption>Polished Paintwork</figcaption></figure>
+<figure data-cap="Interior leather and dashboard care"><img loading="lazy" src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=800&q=75" alt="Car interior dashboard"><figcaption>Interior Leather Care</figcaption></figure>
+<figure data-cap="Night gloss ceramic coating look"><img loading="lazy" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=75" alt="Red sports car glossy finish"><figcaption>Ceramic Gloss Finish</figcaption></figure>
+<figure data-cap="Showroom-ready coupe detailing"><img loading="lazy" src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=800&q=75" alt="Luxury coupe exterior"><figcaption>Showroom-Ready Coupe</figcaption></figure>
 </div>
 </div>
 </section>
@@ -175,7 +185,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-a
 <section class="alt" id="reviews">
 <div class="wrap">
 <p class="eyebrow">Reviews</p><h2>Client Reviews</h2>
-<p class="sub">What Dubai drivers say after their detail.</p>
+<p class="sub">Sample reviews — replaced with your verified Google reviews, with a “Review us on Google” button.</p>
 <div class="grid">
 <article class="card"><div class="stars">★★★★★</div><p>“Booked ceramic coating and interior steam before a road trip. Water beads off like glass.”</p><h3 style="margin-top:16px">Tariq M. — Porsche 911</h3></article>
 <article class="card"><div class="stars">★★★★★</div><p>“Fast WhatsApp quote, punctual pickup, and zero residue on the leather stitching.”</p><h3 style="margin-top:16px">Nadia K. — Range Rover</h3></article>
@@ -184,6 +194,16 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-a
 </div>
 </section>
 
+<section id="how"><div class="wrap"><p class="eyebrow">How Booking Works</p><h2>Booked in 60 Seconds on WhatsApp</h2><div class="grid">
+<article class="card"><h3>1. Message on WhatsApp</h3><p>Send your car model, service and location pin. We confirm slot and exact price before any work.</p></article>
+<article class="card"><h3>2. Studio or Mobile</h3><p>Visit Al Quoz studio, or we come to home, office or hotel across Dubai — JLT, Marina, JVC, Business Bay, Deira and more.</p></article>
+<article class="card"><h3>3. Inspect, Then Pay</h3><p>Check the finish in inspection light, see before/after photos, then pay. No hidden charges.</p></article></div></div></section>
+<section class="alt" id="faq"><div class="wrap"><p class="eyebrow">FAQ</p><h2>Questions Dubai Drivers Ask</h2>
+<details><summary>How much is car detailing in Dubai?</summary><p>Sample prices: premium wash from AED 99, interior deep clean from AED 299, full detailing from AED 499. Exact price depends on car size and condition, confirmed on WhatsApp before work.</p></details>
+<details><summary>How long does ceramic coating take?</summary><p>Usually 1–2 days including paint correction and curing. PPF typically 2–4 days. Your studio’s real timings replace these.</p></details>
+<details><summary>Do you come to my home or office?</summary><p>Yes, mobile detailing across Dubai. Send a location pin on WhatsApp and we confirm the slot.</p></details>
+<details><summary>Can I book for today?</summary><p>Same-day slots when available, open daily 9 AM–10 PM. Message on WhatsApp for the fastest answer.</p></details>
+</div></section>
 <section id="contact">
 <div class="wrap">
 <p class="eyebrow">Visit &amp; Contact</p><h2>Book Your Detail Today</h2>
@@ -193,7 +213,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-a
 <p>📍 Al Quoz Industrial Area, Dubai, UAE</p>
 <p>🕘 Open daily: 9:00 AM – 10:00 PM</p>
 <p>📱 WhatsApp: +971 52 258 2376</p>
-<p>✉️ hello@hamdanautospa.example</p>
+<p>📍 Sample address — replaced with your real location and Google Maps directions button</p><p><a class="btn ghost" href="https://www.google.com/maps/search/Al+Quoz+Dubai" target="_blank" rel="noopener">Get Directions</a> <a class="btn ghost" href="tel:+971522582376">Call Now</a></p>
 </div>
 <div class="card">
 <h3>Ask a Specialist</h3>
@@ -212,6 +232,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-a
 </div>
 </footer>
 
+<nav class="mobileBar"><a href="tel:+971522582376">Call</a><a href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20to%20book%20car%20detailing" target="_blank" rel="noopener">WhatsApp Book</a><a href="#packages">Prices</a></nav>
 <a class="waFloat" href="https://wa.me/971522582376?text=Hi%2C%20I%20want%20a%20car%20wash%20quote" target="_blank" rel="noopener">WhatsApp</a>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer">
